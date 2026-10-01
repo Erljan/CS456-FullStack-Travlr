@@ -1,26 +1,37 @@
-const mongoose = require('mongoose');
-const Trip = mongoose.model('Trip');
+const request = require('request');
 
-
-const tripsList = async (req, res) => {
-    try {
-        const trips = await Trip.find({}).exec();
-
-        if (!trips || trips.length === 0) {
-            return res.status(404).json({
-                message: 'No trips found'
-            });
-
-        }
-
-        res.status(200).json(trips);
-    } catch (err) {
-        res.status(500).json({
-            message: err.message
-        });
-    }
+const apiOptions = {
+    server: 'http://localhost:3000'
 };
 
+
+const tripsList = (req, res) => {
+
+    const path = '/api/trips';
+
+    const requestOptions = {
+        url: apiOptions.server + path,
+        method: 'GET',
+        json: {}
+    };
+
+    request(requestOptions, (err, response, body) => {
+        if (err) {
+            return res.status(500).send(err);
+        }
+
+        if (response.statusCode !== 200) {
+            return res.status(response.statusCode).send(body);
+        }
+
+        res.render('travel', {
+            title: 'Travlr Getaways',
+            trips: body
+        });
+    });
+
+
+};
 
 
 module.exports = {
