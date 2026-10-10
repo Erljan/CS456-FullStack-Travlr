@@ -14,8 +14,10 @@ var travelRouter = require('./app_server/routes/travel');
 
 var apiRouter = require('./app_api/routes/index');
 
-var app = express();
+const cors = require('cors');
 
+const app = express();
+app.use(cors());
 // view engine setup
 app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'hbs');
