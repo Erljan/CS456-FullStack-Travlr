@@ -1,1 +1,12 @@
+
+<div class="container mt-3">
+  <div *ngIf="auth.isLoggedIn()" class="d-flex justify-content-end">
+    <button
+      class="btn btn-outline-danger"
+      (click)="logout()">
+      Logout
+    </button>
+  </div>
+</div>
+
 <router-outlet></router-outlet>
