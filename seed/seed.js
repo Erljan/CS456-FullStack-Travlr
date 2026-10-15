@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const fs = require('fs');
 const path = require('path');
 
-const Trip = require('../app_server/models/travlr');
+const Trip = require('../app_api/models/travlr');
 
 const dbURI = 'mongodb://127.0.0.1/travlr';
 

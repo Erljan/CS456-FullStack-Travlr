@@ -29,3 +29,4 @@ connect();
 module.exports = mongoose.connection;
 
 require('./travlr');
+require('./user');

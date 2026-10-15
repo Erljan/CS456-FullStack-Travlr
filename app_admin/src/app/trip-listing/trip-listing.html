@@ -1,0 +1,17 @@
+<div class="container">
+  <h1 class="my-4">Trip Listing</h1>
+
+  <div class="row mb-4">
+    <div class="col">
+      <button class="btn btn-info" routerLink="/add-trip">
+        Add Trip
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let trip of trips">
+      <app-trip-card [trip]="trip"></app-trip-card>
+    </div>
+  </div>
+</div>
